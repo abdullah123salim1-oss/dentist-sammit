@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Summit | Premium Care DHA Lahore</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Styling & Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0B5ED7',
+                        secondary: '#00B4D8',
+                        accent: '#00C897',
+                        dark: '#1E293B',
+                        light: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-nav { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .btn-gradient { background: linear-gradient(90deg, #0B5ED7, #00B4D8); transition: all 0.3s ease; }
+        .btn-gradient:hover { filter: brightness(1.1); transform: translateY(-2px); }
+        input:focus, select:focus, textarea:focus { border-color: #00B4D8 !important; outline: none; box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.1); }
+        
+        /* Mobile Menu Side Drawer */
+        #mobile-drawer { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        #mobile-drawer.active { transform: translateX(0); }
+        .drawer-overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .drawer-overlay.active { opacity: 1; pointer-events: auto; background: rgba(0,0,0,0.5); }
+    </style>
+</head>
+<body class="font-inter text-dark bg-white overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed w-full z-[100] glass-nav py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Text Logo Only -->
+            <a href="#" class="flex items-center">
+                <span class="font-poppins font-extrabold text-xl md:text-2xl text-primary tracking-tighter uppercase">Dental Summit</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden xl:flex space-x-8 font-medium text-[11px] uppercase tracking-widest text-gray-500">
+                <a href="#home" class="hover:text-primary transition">Home</a>
+                <a href="#about" class="hover:text-primary transition">About</a>
+                <a href="#services" class="hover:text-primary transition">Services</a>
+                <a href="#team" class="hover:text-primary transition">Doctors</a>
+                <a href="#reviews" class="hover:text-primary transition">Reviews</a>
+                <a href="#contact" class="hover:text-primary transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#appointment" class="hidden sm:block bg-primary text-white px-7 py-3 rounded-full font-bold text-[10px] uppercase tracking-widest hover:bg-secondary transition-all shadow-lg shadow-blue-100">
+                    Book Visit
+                </a>
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button id="menu-open" class="xl:hidden p-2 text-primary">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer & Overlay -->
+    <div id="drawer-overlay" class="drawer-overlay fixed inset-0 z-[110]"></div>
+    <div id="mobile-drawer" class="fixed top-0 right-0 h-full w-[80%] max-w-[350px] bg-white z-[120] shadow-2xl p-8">
+        <div class="flex justify-between items-center mb-12">
+            <span class="font-poppins font-bold text-primary">NAVIGATE</span>
+            <button id="menu-close" class="p-2 text-dark">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-6 font-poppins text-2xl font-bold uppercase tracking-tighter">
+            <a href="#home" class="drawer-link">Home</a>
+            <a href="#about" class="drawer-link">About</a>
+            <a href="#services" class="drawer-link">Services</a>
+            <a href="#team" class="drawer-link">Doctors</a>
+            <a href="#reviews" class="drawer-link">Reviews</a>
+            <a href="#contact" class="drawer-link">Contact</a>
+        </nav>
+        <div class="mt-20 border-t pt-10">
+            <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-2">Book Appointment</p>
+            <p class="font-bold text-dark">+92 313 4667889</p>
+        </div>
+    </div>
+
+    <!-- Hero Banner -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-dark/70"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10 text-white" data-aos="fade-up">
+            <h1 class="font-poppins text-4xl md:text-8xl font-extrabold uppercase leading-[1.1] mb-6">Your Smile <br> Our <span class="text-secondary">Passion.</span></h1>
+            <p class="text-base md:text-xl text-white/80 max-w-xl mb-10 font-light">International standard dental excellence in the heart of DHA Lahore. Experience the summit of dental care.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#appointment" class="btn-gradient px-10 py-4 rounded-full font-bold uppercase text-[10px] tracking-widest shadow-2xl">Book Now</a>
+                <a href="tel:+923134667889" class="bg-white/10 backdrop-blur-md border border-white/20 px-10 py-4 rounded-full font-bold uppercase text-[10px] tracking-widest">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 md:py-32 bg-white">
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="relative" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800" class="rounded-[3rem] shadow-2xl relative z-10">
+                <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+            </div>
+            <div data-aos="fade-left">
+                <h4 class="text-primary font-bold tracking-[0.3em] uppercase text-[10px] mb-4">About Clinic</h4>
+                <h2 class="font-poppins text-3xl md:text-5xl font-bold text-dark mb-8 uppercase leading-tight">Setting New Standards <br> in DHA Lahore.</h2>
+                <p class="text-gray-500 leading-relaxed mb-8">Dental Summit is a modern facility providing comprehensive treatments using advanced technology. We focus on patient comfort, painless procedures, and long-term oral health.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-5 bg-light rounded-2xl font-bold text-[10px] uppercase text-primary">✓ Painless Surgery</div>
+                    <div class="p-5 bg-light rounded-2xl font-bold text-[10px] uppercase text-primary">✓ Swiss Technology</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 md:py-32 bg-light">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="font-poppins text-3xl md:text-5xl font-bold text-dark uppercase">Clinical Services</h2>
+        </div>
+        <div class="container mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Smile Makeover -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm group">
+                <div class="h-60 overflow-hidden"><img src="https://images.unsplash.com/photo-1516211697506-8360bd773497?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+                <div class="p-10 text-center">
+                    <h3 class="font-poppins font-bold text-xl mb-4">Smile Makeover</h3>
+                    <p class="text-gray-400 text-[10px] uppercase leading-relaxed mb-6">A full aesthetic transformation tailored to your face.</p>
+                    <a href="#appointment" class="text-primary font-bold text-[10px] uppercase tracking-widest underline">Book Now</a>
+                </div>
+            </div>
+            <!-- Dental Implants -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm group">
+                <div class="h-60 overflow-hidden"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+                <div class="p-10 text-center">
+                    <h3 class="font-poppins font-bold text-xl mb-4">Dental Implants</h3>
+                    <p class="text-gray-400 text-[10px] uppercase leading-relaxed mb-6">Permanent replacement for missing teeth.</p>
+                    <a href="#appointment" class="text-primary font-bold text-[10px] uppercase tracking-widest underline">Book Now</a>
+                </div>
+            </div>
+            <!-- Braces -->
+            <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-sm group">
+                <div class="h-60 overflow-hidden"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover group-hover:scale-110 transition duration-500"></div>
+                <div class="p-10 text-center">
+                    <h3 class="font-poppins font-bold text-xl mb-4">Clear Aligners</h3>
+                    <p class="text-gray-400 text-[10px] uppercase leading-relaxed mb-6">Invisibly align your teeth with precision.</p>
+                    <a href="#appointment" class="text-primary font-bold text-[10px] uppercase tracking-widest underline">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-24 md:py-32 bg-white">
+        <div class="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-16">
+            <div class="lg:w-1/2" data-aos="zoom-in">
+                <div class="border-[10px] border-white shadow-2xl rounded-[3rem] overflow-hidden">
+                    <img src="team.jpg" alt="Dr. Haider & Team" class="w-full h-auto">
+                </div>
+            </div>
+            <div class="lg:w-1/2">
+                <h4 class="text-primary font-bold tracking-widest uppercase text-[10px] mb-4">Specialists</h4>
+                <h2 class="font-poppins text-3xl md:text-5xl font-bold text-dark mb-8 uppercase leading-tight">Expert Care by <br> Dr. Haider & Team.</h2>
+                <p class="text-gray-600 text-lg italic leading-relaxed mb-10 italic">"Our mission is simple: to provide a dental experience that is as comfortable as it is life-changing."</p>
+                <div class="p-6 bg-light rounded-2xl flex items-center gap-4">
+                    <div class="w-1 h-12 bg-primary"></div>
+                    <div><h5 class="font-bold text-dark">Dr. Haider</h5><p class="text-[10px] uppercase font-bold text-gray-400">Clinical Director</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section (SOLVED TEXT & MOBILE PROBLEM) -->
+    <section id="appointment" class="py-20 md:py-32 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto bg-dark rounded-[2.5rem] md:rounded-[5rem] overflow-hidden shadow-2xl flex flex-col lg:flex-row relative">
+                <!-- Info Column -->
+                <div class="lg:w-2/5 p-8 md:p-16 text-white flex flex-col justify-center border-b lg:border-b-0 lg:border-r border-white/5 relative z-10">
+                    <h2 class="font-poppins text-3xl md:text-5xl font-extrabold mb-6 uppercase tracking-tighter leading-tight">Book Your <br> Visit.</h2>
+                    <p class="text-white/50 text-sm md:text-base leading-relaxed mb-10 max-w-sm">Experience international standard dental excellence in Lahore. Fill out the form and we'll contact you shortly.</p>
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <span class="text-secondary font-bold text-lg md:text-xl">+92 313 4667889</span>
+                        </div>
+                        <div class="text-[10px] uppercase font-bold text-white/30 tracking-[0.2em]">DHA Phase 6 • 10AM - 10PM</div>
+                    </div>
+                </div>
+                <!-- Form Column -->
+                <div class="lg:w-3/5 p-8 md:p-16 relative z-10">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <input type="text" placeholder="NAME" class="w-full p-4 md:p-5 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-white/20 outline-none focus:bg-white focus:text-dark transition-all text-xs">
+                            <input type="tel" placeholder="PHONE" class="w-full p-4 md:p-5 rounded-2xl bg-white/5 border border-white/10 text-white placeholder-white/20 outline-none focus:bg-white focus:text-dark transition-all text-xs">
+                        </div>
+                        <select class="w-full p-4 md:p-5 rounded-2xl bg-white/5 border border-white/10 text-white/40 outline-none focus:bg-white focus:text-dark transition-all text-xs font-bold uppercase tracking-widest">
+                            <option>Smile Makeover</option>
+                            <option>Consultation</option>
+                            <option>Wisdom Surgery</option>
+                        </select>
+                        <button class="w-full py-4 md:py-6 btn-gradient text-white font-extrabold rounded-[2rem] shadow-2xl uppercase tracking-[0.3em] text-[10px]">Confirm Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 bg-light overflow-hidden">
+        <div class="container mx-auto px-6 text-center mb-16">
+            <h2 class="font-poppins text-3xl md:text-5xl font-bold text-dark uppercase">Google Reviews</h2>
+            <div class="text-yellow-400 mt-2">★★★★★</div>
+        </div>
+        <div class="container mx-auto px-6 swiper reviewSwiper pb-12">
+            <div class="swiper-wrapper">
+                <!-- Review 1 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white p-10 rounded-[2.5rem] h-full flex flex-col shadow-sm border border-gray-100">
+                        <div class="google-badge mb-6"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Reference_icon.svg" class="w-4 h-4"> Verified</div>
+                        <p class="text-gray-500 text-sm italic mb-10 flex-grow leading-relaxed">"I had my impacted wisdom tooth extracted by Dr. Haider... procedure was completely painless, and Dr. Haider’s hands were incredibly steady."</p>
+                        <h5 class="font-bold text-dark uppercase text-[10px] tracking-widest">Zainab Ejaz Ahmed</h5>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white p-10 rounded-[2.5rem] h-full flex flex-col shadow-sm border border-gray-100">
+                        <div class="google-badge mb-6"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Reference_icon.svg" class="w-4 h-4"> Verified</div>
+                        <p class="text-gray-500 text-sm italic mb-10 flex-grow leading-relaxed">"Dr. Haider provided excellent treatment for my mother... Skilled, and genuinely cared about her comfort throughout."</p>
+                        <h5 class="font-bold text-dark uppercase text-[10px] tracking-widest">Richard Sunny</h5>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white p-10 rounded-[2.5rem] h-full flex flex-col shadow-sm border border-gray-100">
+                        <div class="google-badge mb-6"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_Reference_icon.svg" class="w-4 h-4"> Verified</div>
+                        <p class="text-gray-500 text-sm italic mb-10 flex-grow leading-relaxed">"Had a great experience at the clinic. Dr. Haider was kind, informative and professional. Highly recommended."</p>
+                        <h5 class="font-bold text-dark uppercase text-[10px] tracking-widest">Javed Ahmad</h5>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-white pt-24 pb-12 border-t border-gray-50">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left mb-16">
+            <div class="space-y-6">
+                <span class="font-poppins font-extrabold text-xl text-primary uppercase">Dental Summit</span>
+                <p class="text-gray-400 text-[10px] uppercase tracking-widest leading-relaxed">Luxury Care in Lahore DHA.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-dark uppercase text-xs mb-6">Contact</h4>
+                <p class="text-gray-500 text-[10px] uppercase tracking-widest leading-relaxed">23 Main Boulevard, DHA Phase 6, Lahore <br> +92 313 4667889</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-dark uppercase text-xs mb-6">Hours</h4>
+                <p class="text-gray-500 text-[10px] uppercase tracking-widest leading-relaxed italic">Open Daily <br> 10:00 AM - 10:00 PM</p>
+            </div>
+            <div>
+                <a href="https://wa.me/923134667889" class="inline-block bg-[#25D366] text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest text-[10px] shadow-lg">WhatsApp</a>
+            </div>
+        </div>
+        <p class="text-center text-gray-300 text-[9px] font-bold uppercase tracking-[0.4em]">&copy; 2024 Dental Summit. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        new Swiper(".reviewSwiper", { slidesPerView: 1, spaceBetween: 20, loop: true, autoplay: { delay: 4000 }, pagination: { el: ".swiper-pagination", clickable: true }, breakpoints: { 768: { slidesPerView: 2 }, 1200: { slidesPerView: 3 } } });
+
+        // MOBILE MENU JS
+        const menuBtn = document.getElementById('menu-open');
+        const closeBtn = document.getElementById('menu-close');
+        const drawer = document.getElementById('mobile-drawer');
+        const overlay = document.getElementById('drawer-overlay');
+        const links = document.querySelectorAll('.drawer-link');
+
+        const toggleMenu = () => {
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.classList.toggle('overflow-hidden');
+        };
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+        links.forEach(link => link.addEventListener('click', toggleMenu));
+    </script>
+</body>
+</html>
